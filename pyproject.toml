@@ -1,0 +1,102 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sphinx-live-refresh"
+version = "0.1.0"
+description = "Quietly reload open Sphinx and Jupyter Book HTML pages when a new build is published."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "NB-TUDelft" },
+    { name = "K.Zabłocki (Zamkorus)" },
+]
+maintainers = [
+    { name = "NB-TUDelft" },
+    { name = "K.Zabłocki (Zamkorus)" },
+    { name = "AsapLoso" },
+]
+keywords = ["sphinx", "jupyter-book", "live-refresh", "auto-reload", "documentation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Sphinx",
+    "Framework :: Sphinx :: Extension",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Documentation :: Sphinx",
+    "Topic :: Software Development :: Documentation",
+]
+dependencies = [
+    "sphinx>=7",
+]
+
+[project.urls]
+Homepage = "https://github.com/NB-TUDelft/sphinx-live-refresh"
+Repository = "https://github.com/NB-TUDelft/sphinx-live-refresh"
+Issues = "https://github.com/NB-TUDelft/sphinx-live-refresh/issues"
+Changelog = "https://github.com/NB-TUDelft/sphinx-live-refresh/releases"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=6",
+    "ruff>=0.11",
+    "twine>=6.1",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sphinx_live_refresh = ["static/*.js"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+include = ["src/sphinx_live_refresh/*"]
+branch = true
+relative_files = true
+
+[tool.coverage.report]
+skip_empty = true
+
+# Consumed by PlohnenSoftware/PyPI-Anaconda-Publish, which renders the conda
+# recipe from the metadata above so the conda package can never drift from the
+# PyPI one. Only what conda needs and pyproject cannot express lives here.
+# Where the package is published is a CI concern: see .github/workflows/publish.yml.
+[tool.conda-recipe]
+# Pure Python, so a single noarch build serves every architecture and every Python >=3.10.
+noarch = true
+# Channels searched for dependencies while building and testing. Not a publish
+# target -- sphinx comes from conda-forge, the package itself goes to NB_TUDelft.
+build-channels = ["conda-forge"]
+maintainers = ["NB-TUDelft", "Zamkorus", "AsapLoso"]
+test-imports = [
+    "sphinx_live_refresh",
+]
+# PyPI project name -> conda-forge package name, where the two differ.
+name-map = {}
+# Escape hatch keyed by normalized PyPI name: replaces the auto-translated
+# spec outright. Use when a requirement carries an environment marker or
+# extras, which conda's dependency syntax cannot express.
+requirement-overrides = {}
+# Run-time requirements that apply only to the conda package.
+extra-run = []

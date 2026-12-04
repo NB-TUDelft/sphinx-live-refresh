@@ -1,0 +1,12 @@
+/.venv/
+/dist/
+/build/
+/.conda-build/
+/*.egg-info/
+/src/*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
